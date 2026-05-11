@@ -1,0 +1,17 @@
+# ai-engine dependencies
+#
+# anthropic       — official Python SDK for Claude LLM API
+# pydantic>=2.0   — data validation and typed models (v2 uses Rust core, much faster than v1)
+# pydantic-settings — loads config from .env files into typed Pydantic models
+# httpx           — async HTTP client for talking to the backend REST API
+# python-dotenv   — loads .env files into os.environ at startup
+# structlog       — structured (JSON) logging; better than print() for production observability
+# tenacity        — retry library with exponential backoff (used for LLM rate-limit handling)
+
+anthropic>=0.25.0
+pydantic>=2.0
+pydantic-settings>=2.0
+httpx>=0.27.0
+python-dotenv>=1.0.0
+structlog>=24.1.0
+tenacity>=8.2.0

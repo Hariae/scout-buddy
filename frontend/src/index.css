@@ -1,0 +1,37 @@
+/*
+ * Global stylesheet — Tailwind base directives.
+ * Keep component-specific styles co-located with the component (via className).
+ * Only truly global resets and custom CSS variables live here.
+ * Reference: https://tailwindcss.com/docs/adding-custom-styles
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Smooth scrolling for the job feed */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Use a legible base font size; users need to read and scan job descriptions */
+  body {
+    @apply text-base leading-relaxed;
+  }
+
+  /* Focus styles that are visible without using browser defaults */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-brand ring-offset-2;
+  }
+}
+
+@layer utilities {
+  /* Utility for truncating multi-line text — used in JobCard previews */
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
