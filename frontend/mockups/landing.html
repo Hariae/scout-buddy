@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scout Buddy — Landing</title>
+  <style>
+    /* ── Theme 02: Warm Parchment ── */
+    :root {
+      --bg-page:        #ede8dc;
+      --bg-sidebar:     #2c1a08;
+      --bg-card:        #faf8f4;
+      --bg-white:       #ffffff;
+      --accent:         #c07830;
+      --accent-hover:   #a0621e;
+      --accent-light:   #f5e9d8;
+      --text-primary:   #1c1208;
+      --text-secondary: #6b5a47;
+      --text-muted:     #9e8b78;
+      --text-sidebar:   rgba(255,255,255,0.7);
+      --border:         #d8cbb8;
+      --star:           #f5c518;
+      --tag-bg:         #ede8dc;
+      --shadow:         0 2px 12px rgba(28,18,8,0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg-page);
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* ── Sidebar ── */
+    .sidebar {
+      width: 220px;
+      min-height: 100vh;
+      background: var(--bg-sidebar);
+      display: flex;
+      flex-direction: column;
+      padding: 28px 0;
+      flex-shrink: 0;
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+    }
+
+    .sidebar-logo {
+      font-family: Georgia, serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      padding: 0 24px 32px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 16px;
+    }
+
+    .sidebar-logo span {
+      color: var(--accent);
+    }
+
+    .nav-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      padding: 8px 24px 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 24px;
+      font-size: 14px;
+      color: var(--text-sidebar);
+      cursor: pointer;
+      border-left: 3px solid transparent;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .nav-item:hover {
+      color: #fff;
+      background: rgba(255,255,255,0.05);
+    }
+
+    .nav-item.active {
+      color: #fff;
+      border-left-color: var(--accent);
+      background: rgba(192,120,48,0.12);
+    }
+
+    .nav-item .icon {
+      font-size: 16px;
+      width: 20px;
+      text-align: center;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 20px 24px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 700; color: #fff;
+      flex-shrink: 0;
+    }
+
+    .avatar-info { overflow: hidden; }
+    .avatar-name { font-size: 13px; color: #fff; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .avatar-role { font-size: 11px; color: var(--text-sidebar); }
+
+    /* ── Main content ── */
+    .main {
+      margin-left: 220px;
+      flex: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Top bar ── */
+    .topbar {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    .topbar-title {
+      font-family: Georgia, serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── Page container ── */
+    .page { display: none; flex-direction: column; flex: 1; }
+    .page.active { display: flex; }
+    .page-body { padding: 28px 32px; flex: 1; }
+
+    /* ════════════════════════════════
+       PAGE 1 — FEED
+    ════════════════════════════════ */
+
+    /* Filter blurbs */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+      align-items: center;
+    }
+
+    .filter-bar-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .filter-chip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      background: var(--accent-light);
+      border: 1px solid #d9b990;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-hover);
+      cursor: default;
+    }
+
+    .filter-chip .chip-x {
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      color: var(--accent);
+      opacity: 0.7;
+    }
+
+    .filter-chip .chip-x:hover { opacity: 1; }
+
+    /* Feed — post cards */
+    .feed-section-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .feed-list { display: flex; flex-direction: column; gap: 14px; margin-bottom: 28px; }
+
+    .post-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      cursor: pointer;
+      transition: box-shadow 0.15s, border-color 0.15s;
+    }
+
+    .post-card:hover {
+      box-shadow: var(--shadow);
+      border-color: #c8b89a;
+    }
+
+    .post-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .post-author-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .author-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; font-weight: 700; color: #fff;
+      flex-shrink: 0;
+    }
+
+    .av-blue   { background: #2563eb; }
+    .av-green  { background: #16a34a; }
+    .av-purple { background: #7c3aed; }
+    .av-orange { background: var(--accent); }
+
+    .author-info { line-height: 1.3; }
+
+    .author-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .author-title {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .post-meta-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .match-badge {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--accent-light);
+      border: 1px solid #d9b990;
+      border-radius: 20px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-hover);
+    }
+
+    .post-age { font-size: 11px; color: var(--text-muted); }
+
+    .post-body {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .post-keywords {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      padding: 3px 9px;
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .tag.match {
+      background: var(--accent-light);
+      border-color: #d9b990;
+      color: var(--accent-hover);
+    }
+
+    .post-footer {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .post-stat { display: flex; align-items: center; gap: 4px; }
+
+    /* ════════════════════════════════
+       PAGE 2 — CUSTOMIZE FEED
+    ════════════════════════════════ */
+
+    .config-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .config-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px 24px;
+    }
+
+    .config-card-full { grid-column: 1 / -1; }
+
+    .config-card h3 {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .form-row { margin-bottom: 14px; }
+
+    .form-row label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    .form-row input, .form-row select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      font-size: 13px;
+      background: var(--bg-white);
+      color: var(--text-primary);
+      font-family: inherit;
+      outline: none;
+    }
+
+    .form-row input:focus, .form-row select:focus {
+      border-color: var(--accent);
+    }
+
+    .toggle-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    .toggle {
+      width: 36px; height: 20px;
+      background: var(--border);
+      border-radius: 10px;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+
+    .toggle.on { background: var(--accent); }
+
+    .toggle::after {
+      content: '';
+      position: absolute;
+      width: 14px; height: 14px;
+      background: #fff;
+      border-radius: 50%;
+      top: 3px; left: 3px;
+      transition: left 0.2s;
+    }
+
+    .toggle.on::after { left: 19px; }
+
+    .tag-input-area {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg-white);
+      min-height: 44px;
+    }
+
+    .tag-editable {
+      padding: 3px 10px;
+      background: var(--accent-light);
+      border: 1px solid #d9b990;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-hover);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .tag-editable span { cursor: pointer; opacity: 0.6; }
+    .tag-editable span:hover { opacity: 1; }
+
+    .save-bar {
+      margin-top: 24px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* ════════════════════════════════
+       PAGE 3 — JOBS FOR YOU
+    ════════════════════════════════ */
+
+    .jobs-layout {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .jobs-list { display: flex; flex-direction: column; gap: 12px; }
+
+    .job-board-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      cursor: pointer;
+      transition: box-shadow 0.15s, border-color 0.15s;
+    }
+
+    .job-board-card:hover {
+      box-shadow: var(--shadow);
+      border-color: #c8b89a;
+    }
+
+    .jbc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+
+    .jbc-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .source-badge {
+      padding: 3px 9px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .source-li { background: #e8f0fe; color: #1a56db; }
+    .source-in { background: #fff4e5; color: #b45309; }
+    .source-gh { background: #f0fdf4; color: #16a34a; }
+    .source-ww { background: #fdf4ff; color: #7e22ce; }
+
+    .jbc-company { font-size: 13px; color: var(--text-secondary); margin-bottom: 10px; }
+    .jbc-details { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    /* Config panel */
+    .config-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      position: sticky;
+      top: 80px;
+    }
+
+    .config-panel h3 {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .config-section { margin-bottom: 18px; }
+
+    .config-section label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .source-toggles { display: flex; flex-direction: column; gap: 8px; }
+
+    .source-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    .source-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 6px;
+    }
+
+    .dot-li { background: #1a56db; }
+    .dot-in { background: #b45309; }
+    .dot-gh { background: #16a34a; }
+    .dot-ww { background: #7e22ce; }
+
+    .results-count {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">Scout <span>Buddy</span></div>
+
+    <div class="nav-label">Pages</div>
+
+    <div class="nav-item active" onclick="showPage('feed', this)">
+      <span class="icon">📰</span> Feed
+    </div>
+    <div class="nav-item" onclick="showPage('customize', this)">
+      <span class="icon">⚙️</span> Customize Feed
+    </div>
+    <div class="nav-item" onclick="showPage('jobs', this)">
+      <span class="icon">🎯</span> Jobs for You
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="avatar">H</div>
+      <div class="avatar-info">
+        <div class="avatar-name">Hari</div>
+        <div class="avatar-role">Software Engineer</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── Main ── -->
+  <div class="main">
+
+    <!-- ══ PAGE 1: FEED ══ -->
+    <div class="page active" id="page-feed">
+      <div class="topbar">
+        <div class="topbar-title">Your Feed</div>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost">Refresh</button>
+          <button class="btn btn-primary">Mark all read</button>
+        </div>
+      </div>
+      <div class="page-body">
+
+        <!-- Active filter blurbs -->
+        <div class="filter-bar">
+          <span class="filter-bar-label">Filtered by:</span>
+          <div class="filter-chip">🔑 React / TypeScript <span class="chip-x">×</span></div>
+          <div class="filter-chip">🤖 AI / LLM <span class="chip-x">×</span></div>
+          <div class="filter-chip">🏗️ System Design <span class="chip-x">×</span></div>
+          <div class="filter-chip">👤 Engineering Leaders <span class="chip-x">×</span></div>
+          <div class="filter-chip">🌐 Remote work <span class="chip-x">×</span></div>
+        </div>
+
+        <!-- Feed — today -->
+        <div class="feed-section-label">New today — 12 posts</div>
+        <div class="feed-list">
+
+          <div class="post-card">
+            <div class="post-header">
+              <div class="post-author-row">
+                <div class="author-avatar av-blue">SK</div>
+                <div class="author-info">
+                  <div class="author-name">Sarah Kim</div>
+                  <div class="author-title">Staff Engineer at Vercel · 12k followers</div>
+                </div>
+              </div>
+              <div class="post-meta-right">
+                <div class="match-badge">✦ 94% match</div>
+                <div class="post-age">2h ago</div>
+              </div>
+            </div>
+            <div class="post-body">
+              We just shipped our new React Server Components caching layer and the results are wild — 60% reduction in TTFB across our largest customers. Here's what we learned about balancing hydration cost vs. cache invalidation complexity in large TypeScript monorepos…
+            </div>
+            <div class="post-keywords">
+              <span class="tag match">React</span>
+              <span class="tag match">TypeScript</span>
+              <span class="tag match">System Design</span>
+              <span class="tag">Performance</span>
+              <span class="tag">Caching</span>
+            </div>
+            <div class="post-footer">
+              <span class="post-stat">👍 1.4k</span>
+              <span class="post-stat">💬 87 comments</span>
+              <span class="post-stat">🔁 312 reposts</span>
+            </div>
+          </div>
+
+          <div class="post-card">
+            <div class="post-header">
+              <div class="post-author-row">
+                <div class="author-avatar av-purple">AR</div>
+                <div class="author-info">
+                  <div class="author-name">Amir Reza</div>
+                  <div class="author-title">AI Lead at Anthropic · 34k followers</div>
+                </div>
+              </div>
+              <div class="post-meta-right">
+                <div class="match-badge">✦ 88% match</div>
+                <div class="post-age">5h ago</div>
+              </div>
+            </div>
+            <div class="post-body">
+              Hot take: most teams integrating LLMs into their products are solving the wrong problem. They focus on prompt engineering when the actual bottleneck is evaluation infrastructure. You can't improve what you can't measure. Here's the eval framework we use internally…
+            </div>
+            <div class="post-keywords">
+              <span class="tag match">AI / LLM</span>
+              <span class="tag match">React</span>
+              <span class="tag">Evals</span>
+              <span class="tag">MLOps</span>
+            </div>
+            <div class="post-footer">
+              <span class="post-stat">👍 3.2k</span>
+              <span class="post-stat">💬 214 comments</span>
+              <span class="post-stat">🔁 870 reposts</span>
+            </div>
+          </div>
+
+          <div class="post-card">
+            <div class="post-header">
+              <div class="post-author-row">
+                <div class="author-avatar av-green">LC</div>
+                <div class="author-info">
+                  <div class="author-name">Lena Chen</div>
+                  <div class="author-title">VP Engineering at Linear · 8k followers</div>
+                </div>
+              </div>
+              <div class="post-meta-right">
+                <div class="match-badge">✦ 81% match</div>
+                <div class="post-age">8h ago</div>
+              </div>
+            </div>
+            <div class="post-body">
+              After 3 years of fully remote engineering, here's what actually works for async collaboration — and what we quietly stopped doing. Spoiler: it has nothing to do with the tools you're using and everything to do with how you structure decisions…
+            </div>
+            <div class="post-keywords">
+              <span class="tag match">Remote work</span>
+              <span class="tag match">Engineering Leaders</span>
+              <span class="tag">Team culture</span>
+              <span class="tag">Async</span>
+            </div>
+            <div class="post-footer">
+              <span class="post-stat">👍 920</span>
+              <span class="post-stat">💬 63 comments</span>
+              <span class="post-stat">🔁 198 reposts</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Feed — yesterday -->
+        <div class="feed-section-label">Yesterday — 8 posts</div>
+        <div class="feed-list">
+
+          <div class="post-card">
+            <div class="post-header">
+              <div class="post-author-row">
+                <div class="author-avatar av-orange">MP</div>
+                <div class="author-info">
+                  <div class="author-name">Marco Pérez</div>
+                  <div class="author-title">Principal Engineer at Shopify · 5k followers</div>
+                </div>
+              </div>
+              <div class="post-meta-right">
+                <div class="match-badge">✦ 76% match</div>
+                <div class="post-age">Yesterday</div>
+              </div>
+            </div>
+            <div class="post-body">
+              TypeScript 5.5 dropped and the inferred type predicates feature alone is going to clean up so much defensive code in our codebase. Here's a quick breakdown of the three changes that will actually matter day-to-day for a large-scale app…
+            </div>
+            <div class="post-keywords">
+              <span class="tag match">TypeScript</span>
+              <span class="tag match">System Design</span>
+              <span class="tag">DX</span>
+            </div>
+            <div class="post-footer">
+              <span class="post-stat">👍 540</span>
+              <span class="post-stat">💬 41 comments</span>
+              <span class="post-stat">🔁 130 reposts</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ PAGE 2: CUSTOMIZE FEED ══ -->
+    <div class="page" id="page-customize">
+      <div class="topbar">
+        <div class="topbar-title">Customize Feed</div>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost">Reset to defaults</button>
+          <button class="btn btn-primary">Save filters ✦</button>
+        </div>
+      </div>
+      <div class="page-body">
+        <div class="config-grid">
+
+          <!-- Topics & Keywords -->
+          <div class="config-card">
+            <h3>Topics & Keywords</h3>
+            <div class="form-row">
+              <label>Must match (any of these)</label>
+              <div class="tag-input-area">
+                <div class="tag-editable">React <span>×</span></div>
+                <div class="tag-editable">TypeScript <span>×</span></div>
+                <div class="tag-editable">AI / LLM <span>×</span></div>
+                <div class="tag-editable">System Design <span>×</span></div>
+              </div>
+            </div>
+            <div class="form-row">
+              <label>Exclude topics</label>
+              <div class="tag-input-area">
+                <div class="tag-editable">Crypto <span>×</span></div>
+                <div class="tag-editable">NFT <span>×</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Authors to Track -->
+          <div class="config-card">
+            <h3>Authors to Track</h3>
+            <div class="form-row">
+              <label>Prioritise posts from</label>
+              <div class="tag-input-area">
+                <div class="tag-editable">Engineering Leaders <span>×</span></div>
+                <div class="tag-editable">Staff+ Engineers <span>×</span></div>
+                <div class="tag-editable">AI Researchers <span>×</span></div>
+              </div>
+            </div>
+            <div class="form-row">
+              <label>Minimum follower count</label>
+              <select>
+                <option>1,000+</option>
+                <option>5,000+</option>
+                <option>10,000+</option>
+                <option>Any</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Content Type -->
+          <div class="config-card">
+            <h3>Content Type</h3>
+            <div class="toggle-list">
+              <div class="toggle-row">Technical deep-dives <div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+              <div class="toggle-row">Career & leadership insights <div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+              <div class="toggle-row">Industry news & trends <div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+              <div class="toggle-row">Job opportunities shared in posts <div class="toggle" onclick="this.classList.toggle('on')"></div></div>
+              <div class="toggle-row">Polls & discussions <div class="toggle" onclick="this.classList.toggle('on')"></div></div>
+            </div>
+          </div>
+
+          <!-- Engagement & Recency -->
+          <div class="config-card">
+            <h3>Engagement & Recency</h3>
+            <div class="form-row">
+              <label>Minimum engagement (likes)</label>
+              <select>
+                <option>100+ likes</option>
+                <option>500+ likes</option>
+                <option>1,000+ likes</option>
+                <option>No minimum</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label>Post recency</label>
+              <select>
+                <option>Last 7 days</option>
+                <option>Last 24 hours</option>
+                <option>Last 30 days</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label>Sort feed by</label>
+              <select>
+                <option>Best match first</option>
+                <option>Most recent</option>
+                <option>Most engagement</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Feed preferences (full width) -->
+          <div class="config-card config-card-full">
+            <h3>Feed Preferences</h3>
+            <div class="toggle-list">
+              <div class="toggle-row">Show AI match % on each post <div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+              <div class="toggle-row">Show matched keywords highlighted on each post <div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+              <div class="toggle-row">Hide posts I've already read <div class="toggle" onclick="this.classList.toggle('on')"></div></div>
+              <div class="toggle-row">Email digest — daily summary of top posts <div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ PAGE 3: JOBS FOR YOU ══ -->
+    <div class="page" id="page-jobs">
+      <div class="topbar">
+        <div class="topbar-title">Jobs for You</div>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost">↻ Refresh sources</button>
+          <button class="btn btn-primary">Export list</button>
+        </div>
+      </div>
+      <div class="page-body">
+        <div class="jobs-layout">
+
+          <!-- Job board -->
+          <div>
+            <div class="results-count">47 jobs found across 4 sources · Last synced 12 min ago</div>
+            <div class="jobs-list">
+
+              <div class="job-board-card">
+                <div class="jbc-top">
+                  <div class="jbc-title">Senior Frontend Engineer</div>
+                  <span class="source-badge source-li">LinkedIn</span>
+                </div>
+                <div class="jbc-company">Vercel · Remote · $170k–$210k</div>
+                <div class="jbc-details">
+                  <span class="tag match">React</span>
+                  <span class="tag match">Remote</span>
+                  <span class="tag">Next.js</span>
+                  <span class="tag">Series C</span>
+                  <span class="tag">2d ago</span>
+                </div>
+              </div>
+
+              <div class="job-board-card">
+                <div class="jbc-top">
+                  <div class="jbc-title">Staff Software Engineer — Platform</div>
+                  <span class="source-badge source-in">Indeed</span>
+                </div>
+                <div class="jbc-company">Figma · San Francisco (Remote OK) · $190k–$230k</div>
+                <div class="jbc-details">
+                  <span class="tag match">TypeScript</span>
+                  <span class="tag match">$160k+</span>
+                  <span class="tag">Rust</span>
+                  <span class="tag">Series E</span>
+                  <span class="tag">1d ago</span>
+                </div>
+              </div>
+
+              <div class="job-board-card">
+                <div class="jbc-top">
+                  <div class="jbc-title">Senior Engineer — Developer Experience</div>
+                  <span class="source-badge source-gh">GitHub Jobs</span>
+                </div>
+                <div class="jbc-company">Supabase · Remote · $150k–$180k</div>
+                <div class="jbc-details">
+                  <span class="tag match">React</span>
+                  <span class="tag match">Remote</span>
+                  <span class="tag">PostgreSQL</span>
+                  <span class="tag">Open source</span>
+                  <span class="tag">3d ago</span>
+                </div>
+              </div>
+
+              <div class="job-board-card">
+                <div class="jbc-top">
+                  <div class="jbc-title">Frontend Architect</div>
+                  <span class="source-badge source-ww">We Work Remotely</span>
+                </div>
+                <div class="jbc-company">Loom · Remote · $165k–$195k</div>
+                <div class="jbc-details">
+                  <span class="tag match">React</span>
+                  <span class="tag match">TypeScript</span>
+                  <span class="tag match">Remote</span>
+                  <span class="tag">Series B</span>
+                  <span class="tag">Today</span>
+                </div>
+              </div>
+
+              <div class="job-board-card">
+                <div class="jbc-top">
+                  <div class="jbc-title">Senior Full Stack Engineer</div>
+                  <span class="source-badge source-li">LinkedIn</span>
+                </div>
+                <div class="jbc-company">Notion · Remote · $175k–$200k</div>
+                <div class="jbc-details">
+                  <span class="tag match">React</span>
+                  <span class="tag match">TypeScript</span>
+                  <span class="tag">Series C</span>
+                  <span class="tag">5d ago</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Config panel -->
+          <div class="config-panel">
+            <h3>Sources & Filters</h3>
+
+            <div class="config-section">
+              <label>Active sources</label>
+              <div class="source-toggles">
+                <div class="source-toggle-row">
+                  <span><span class="source-dot dot-li"></span>LinkedIn</span>
+                  <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+                </div>
+                <div class="source-toggle-row">
+                  <span><span class="source-dot dot-in"></span>Indeed</span>
+                  <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+                </div>
+                <div class="source-toggle-row">
+                  <span><span class="source-dot dot-gh"></span>GitHub Jobs</span>
+                  <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+                </div>
+                <div class="source-toggle-row">
+                  <span><span class="source-dot dot-ww"></span>We Work Remotely</span>
+                  <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="config-section">
+              <label>Sort by</label>
+              <select style="width:100%;padding:8px 10px;border:1.5px solid var(--border);border-radius:6px;font-size:13px;font-family:inherit;background:var(--bg-white);color:var(--text-primary);outline:none;">
+                <option>Best match</option>
+                <option>Most recent</option>
+                <option>Highest salary</option>
+              </select>
+            </div>
+
+            <div class="config-section">
+              <label>Posted within</label>
+              <select style="width:100%;padding:8px 10px;border:1.5px solid var(--border);border-radius:6px;font-size:13px;font-family:inherit;background:var(--bg-white);color:var(--text-primary);outline:none;">
+                <option>Last 7 days</option>
+                <option>Last 24 hours</option>
+                <option>Last 30 days</option>
+              </select>
+            </div>
+
+            <button class="btn btn-primary" style="width:100%;margin-top:4px;">Apply filters</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /main -->
+
+  <script>
+    function showPage(name, el) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      document.getElementById('page-' + name).classList.add('active');
+      el.classList.add('active');
+    }
+  </script>
+</body>
+</html>
